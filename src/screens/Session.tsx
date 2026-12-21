@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CoachAvatar, COACH_NAME } from "../components/Coach";
+import { CoachAvatar, CoachBackdrop, COACH_NAME } from "../components/Coach";
 import { IconClose } from "../components/icons";
 import { COMMON_PHRASES, exerciseById, type Exercise } from "../data/exercises";
 import { createEngine, type Engine, type EngineEvent } from "../lib/engine";
@@ -132,6 +132,13 @@ export default function Session({
         <h2>{step.kind === "set" || step.kind === "explain" ? exerciseById(session.exercises[step.ex].id)!.name : session.title}</h2>
         <span className="muted" style={{ color: "#CFC3E6", fontSize: 14, minWidth: 44, textAlign: "right" }}>{step.kind !== "intro" && step.kind !== "summary" ? progress : ""}</span>
       </div>
+
+      {step.kind === "set" && (
+        <>
+          <CoachBackdrop />
+          <span className="aibadge" style={{ position: "absolute", top: "calc(66px + env(safe-area-inset-top))", left: 0 }}>{COACH_NAME}, entrenador creado con IA</span>
+        </>
+      )}
 
       {/* La cámara está siempre montada; solo cambia dónde se ve */}
       <div className={`cam ${showPip ? "pip" : "hidden"} ${settings.frontCamera ? "mirror" : ""}`} style={showPip ? { aspectRatio: String(pose.aspect) } : undefined}>
@@ -276,7 +283,7 @@ function Rest({ caption, onDone }: { caption: string; onDone: () => void }) {
       <div className="restnum" aria-live="off">{Math.max(left, 0)}</div>
       <p style={{ textAlign: "center", fontSize: 19 }}>{caption}</p>
       <div className="coachline" style={{ justifyContent: "center" }}>
-        <div className="avatar-s" style={{ width: 90 }}><CoachAvatar /></div>
+        <div className="avatar-s" style={{ width: 96 }}><CoachAvatar /></div>
       </div>
       <button className="btn ghost" onClick={onDone}>Saltar descanso</button>
     </div>
@@ -376,6 +383,9 @@ function SetView({
 
   return (
     <div className="stage">
+      <div style={{ flex: 1 }} />
+      {prep === 0 && hint && ex.mode !== "guided" && <div className="warn">{hint}</div>}
+      {settings.tuning && debug && <pre className="debug">{debug}</pre>}
       <div className="counter" aria-live="polite">
         {prep > 0 ? (
           <>
@@ -389,10 +399,6 @@ function SetView({
           </>
         )}
       </div>
-      <div className="coach-big"><CoachAvatar /></div>
-      <div style={{ flex: 1 }} />
-      {prep === 0 && hint && ex.mode !== "guided" && <div className="warn">{hint}</div>}
-      {settings.tuning && debug && <pre className="debug">{debug}</pre>}
       <div className="caption" aria-live="polite">{caption || " "}</div>
       <button className="link" style={{ color: "#CFC3E6", position: "relative", zIndex: 3, alignSelf: "center", marginBottom: "calc(14px + env(safe-area-inset-bottom))" }} onClick={skip}>
         Siguiente

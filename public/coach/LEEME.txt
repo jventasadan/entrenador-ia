@@ -1,6 +1,7 @@
-Imagen del entrenador (personaje de IA)
+Imágenes del entrenador (Álex)
 
-Para que Álex aparezca con su cara, sube aquí una imagen PNG con fondo transparente,
-de medio cuerpo (de la cabeza a la cintura), con el nombre exacto: alex.png
+alex-full.jpg: foto vertical a pantalla completa (fondo del gimnasio). Se usa durante las series.
+alex-face.jpg: recorte cuadrado de cabeza y hombros. Se usa en burbujas, inicio y bienvenida.
 
-Mientras no exista, la app dibuja un avatar sencillo.
+Para cambiar al entrenador, sustituye estos dos archivos manteniendo los nombres.
+La imagen no debe llevar logotipos ni marcas de terceros.

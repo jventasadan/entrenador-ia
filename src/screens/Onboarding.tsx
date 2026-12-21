@@ -111,7 +111,7 @@ export default function Onboarding({ initial, onDone, onCancel }: { initial: Pro
 
       {step === 0 && (
         <>
-          <div style={{ width: "62%", margin: "26px auto 0" }}><CoachAvatar /></div>
+          <div style={{ width: "68%", aspectRatio: "1", margin: "22px auto 0", borderRadius: 32, overflow: "hidden" }}><CoachAvatar /></div>
           <h1>Hola, soy {COACH_NAME}, tu entrenador</h1>
           <p className="lead">Te veo entrenar con la cámara, te corrijo la técnica y te animo. Además te preparo un menú semanal sencillo. Primero, unas preguntas rápidas (2 o 3 minutos).</p>
           <div className="notice info" style={{ marginBottom: 12 }}>
