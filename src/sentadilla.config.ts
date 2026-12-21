@@ -53,6 +53,11 @@ export type ExerciseConfig = {
   };
   phrases: Record<string, string[]>;
   safetyWarnings: string[];
+  // Pantalla previa al ejercicio: vídeo explicativo y pasos en texto
+  explainer: {
+    video: string;        // ruta dentro de /public, p. ej. "videos/sentadilla.mp4"
+    steps: string[];      // se muestran siempre, y son el plan B si el vídeo no carga
+  };
 };
 
 export const sentadilla: ExerciseConfig = {
@@ -164,6 +169,17 @@ export const sentadilla: ExerciseConfig = {
       "¡Muy bien, tres más!",
       "¡Esa ha sido perfecta!",
       "¡Vas genial, sigue así!",
+    ],
+  },
+
+  explainer: {
+    video: "videos/sentadilla.mp4",
+    steps: [
+      "Pon los pies a la anchura de los hombros, con las puntas algo hacia fuera.",
+      "Agarra el peso con las dos manos, pegado al pecho.",
+      "Baja la cadera hacia atrás, como si te sentaras en una silla.",
+      "Mantén el pecho arriba, las rodillas hacia fuera y los talones en el suelo.",
+      "Baja hasta que los muslos queden casi paralelos al suelo y sube empujando con los talones.",
     ],
   },
 

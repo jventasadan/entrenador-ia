@@ -93,7 +93,7 @@ const C = {
   muted: "#B8ACD6", accent: "#FFC857", line: "#44356A",
 };
 
-type Stage = "intro" | "loading" | "running" | "error";
+type Stage = "intro" | "explain" | "loading" | "running" | "error";
 
 // Voces masculinas en español que suelen venir en iPhone, Mac, Android y Windows.
 // El orden marca la preferencia: primero España, luego Latinoamérica.
@@ -130,6 +130,7 @@ export default function SentadillaTrainer() {
   const [message, setMessage] = useState("");
   const [hint, setHint] = useState("");
   const [debug, setDebug] = useState("");
+  const [videoOk, setVideoOk] = useState(true);
   const [dims, setDims] = useState({ w: 3, h: 4 });
   const [opts, setOpts] = useState({ voice: true, beginner: true, skeleton: true, tuning: false });
   const optsRef = useRef(opts);
@@ -393,6 +394,37 @@ export default function SentadillaTrainer() {
           </>
         )}
 
+        {stage === "explain" && (
+          <section>
+            <p style={{ color: C.muted, margin: "0 0 12px" }}>Así se hace. Míralo antes de empezar.</p>
+            {videoOk && (
+              <video
+                src={sentadilla.explainer.video}
+                controls
+                playsInline
+                preload="metadata"
+                onError={() => setVideoOk(false)}
+                style={{ width: "100%", borderRadius: 16, background: "#000", maxHeight: "55dvh" }}
+              />
+            )}
+            <ol style={{ paddingLeft: 22, lineHeight: 1.6, margin: "16px 0" }}>
+              {sentadilla.explainer.steps.map((t) => <li key={t}>{t}</li>)}
+            </ol>
+            <button
+              onClick={start}
+              style={{ width: "100%", padding: 16, fontSize: 18, fontWeight: 700, border: 0, borderRadius: 16, background: C.accent, color: C.bg, cursor: "pointer" }}
+            >
+              Empezar el ejercicio
+            </button>
+            <button
+              onClick={() => setStage("intro")}
+              style={{ width: "100%", padding: 12, marginTop: 8, fontSize: 15, border: 0, background: "transparent", color: C.muted, cursor: "pointer" }}
+            >
+              Volver
+            </button>
+          </section>
+        )}
+
         {(stage === "intro" || stage === "error") && (
           <section>
             {stage === "error" && <p style={{ color: C.accent }}>{error}</p>}
@@ -408,10 +440,10 @@ export default function SentadillaTrainer() {
               <Chip on={!opts.beginner} onClick={() => setOpts((o) => ({ ...o, beginner: false }))}>Normal</Chip>
             </div>
             <button
-              onClick={start}
+              onClick={stage === "error" ? start : () => setStage("explain")}
               style={{ width: "100%", padding: 16, fontSize: 18, fontWeight: 700, border: 0, borderRadius: 16, background: C.accent, color: C.bg, cursor: "pointer" }}
             >
-              Empezar
+              Continuar
             </button>
             <p style={{ color: C.muted, fontSize: 13, lineHeight: 1.5, marginTop: 16 }}>
               Prototipo de pruebas. No sustituye a un profesional. Si notas dolor, para.
