@@ -95,6 +95,24 @@ const C = {
 
 type Stage = "intro" | "loading" | "running" | "error";
 
+// Voces masculinas en español que suelen venir en iPhone, Mac, Android y Windows.
+// El orden marca la preferencia: primero España, luego Latinoamérica.
+const MALE_NAMES = ["jorge", "diego", "juan", "pablo", "carlos", "enrique", "alvaro", "álvaro", "raul", "raúl", "eddy", "reed", "rocko", "male", "hombre"];
+
+function pickMaleSpanishVoice(): SpeechSynthesisVoice | null {
+  if (!("speechSynthesis" in window)) return null;
+  const spanish = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("es"));
+  const byName = (v: SpeechSynthesisVoice) => {
+    const n = v.name.toLowerCase();
+    return MALE_NAMES.findIndex((m) => n.includes(m));
+  };
+  const males = spanish.filter((v) => byName(v) >= 0);
+  if (!males.length) return null;
+  const rank = (v: SpeechSynthesisVoice) =>
+    (v.lang.toLowerCase().startsWith("es-es") ? 0 : 100) + byName(v) + (v.localService ? 0 : 50);
+  return males.sort((a, b) => rank(a) - rank(b))[0];
+}
+
 export default function SentadillaTrainer() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -122,8 +140,15 @@ export default function SentadillaTrainer() {
     if (!optsRef.current.voice || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "es-ES";
+    const voice = pickMaleSpanishVoice();
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    } else {
+      u.lang = "es-ES";
+    }
     u.rate = 1.05;
+    u.pitch = voice ? 0.9 : 0.7; // sin voz masculina disponible, se baja el tono
     window.speechSynthesis.speak(u);
   }, []);
 
@@ -260,7 +285,10 @@ export default function SentadillaTrainer() {
 
   const start = async () => {
     // Desbloquea la voz en iOS: debe lanzarse dentro del toque del botón
-    if ("speechSynthesis" in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices(); // en algunos móviles la lista de voces carga tarde
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+    }
     setStage("loading");
     setError("");
     try {
