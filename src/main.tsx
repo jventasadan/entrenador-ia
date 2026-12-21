@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
-import SentadillaTrainer from "./SentadillaTrainer";
+import App from "./App";
+import "./styles.css";
 
-createRoot(document.getElementById("root")!).render(<SentadillaTrainer />);
+createRoot(document.getElementById("root")!).render(<App />);

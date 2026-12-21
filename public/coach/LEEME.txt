@@ -1,0 +1,6 @@
+Imagen del entrenador (personaje de IA)
+
+Para que Álex aparezca con su cara, sube aquí una imagen PNG con fondo transparente,
+de medio cuerpo (de la cabeza a la cintura), con el nombre exacto: alex.png
+
+Mientras no exista, la app dibuja un avatar sencillo.
