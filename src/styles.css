@@ -1,15 +1,15 @@
 :root {
   --ink: #0F1B2D;
   --ink-2: #1E3350;
-  --mist: #EEF3F7;
+  --mist: #C6DAF4;
   --paper: #FFFFFF;
   --coral: #F2415F;
   --coral-d: #D92F4E;
   --mint: #12A37B;
   --mint-bg: #E2F6EF;
   --sun: #FFB020;
-  --muted: #5B6B7F;
-  --line: #D9E2EA;
+  --muted: #3F5370;
+  --line: #B3C8E4;
   --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -23,7 +23,7 @@ ul, ol { margin: 0; padding: 0; }
 
 :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 6px; }
 
-.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: var(--mist); }
+.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(180deg, #C6DAF4 0%, #DCCDF2 100%); background-attachment: fixed; }
 .page { flex: 1; padding: 20px 18px 110px; }
 .page.flush { padding-top: 0; }
 
