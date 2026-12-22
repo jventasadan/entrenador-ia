@@ -153,7 +153,7 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
       } else if (count === goalReps - 1) {
         events.push({ type: "say", text: pick(COMMON_PHRASES.last), kind: "motivation" });
         lastSpoken = now;
-      } else if (count % 2 === 0) {
+      } else if (count % 3 === 0) {
         events.push({ type: "say", text: pick(COMMON_PHRASES.motivation), kind: "motivation" });
         lastSpoken = now;
       }
