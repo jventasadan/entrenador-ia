@@ -10,10 +10,12 @@ export type EngineEvent =
 
 export type Target = { reps?: number; seconds?: number };
 
-const PERSIST_REPS = 8; // fotogramas seguidos con fallo antes de avisar
-const PERSIST_HOLD = 12;
-const COOLDOWN_MS = 4000;
-const HOLD_COOLDOWN_MS = 5000;
+const PERSIST_REPS = 14; // fotogramas seguidos con fallo antes de avisar
+const PERSIST_HOLD = 30;
+const COOLDOWN_MS = 6000;
+const HOLD_COOLDOWN_MS = 10000;
+const TOLERANCE = 0.2; // margen extra sobre cada límite antes de considerar fallo
+const REACH_LENIENCY = 0.92; // se acepta la repetición aunque no llegue del todo
 
 export type Engine = ReturnType<typeof createEngine>;
 
@@ -36,6 +38,8 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
   let corrections = 0;
   let extremes: Record<string, number> = {};
   let bad: Record<string, number> = {};
+  let flagged: Record<string, boolean> = {};
+  let prevFlagged: Record<string, boolean> = {};
 
   // modo aguante
   let lastT = 0;
@@ -54,7 +58,10 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
   const watchRules = ex.rules.filter((r): r is Extract<Rule, { kind: "watch" }> => r.kind === "watch");
   const reachRules = ex.rules.filter((r): r is Extract<Rule, { kind: "reach" }> => r.kind === "reach");
 
-  const isBad = (r: Extract<Rule, { kind: "watch" }>, v: number) => (r.bad === "above" ? v > r.value : v < r.value);
+  const isBad = (r: Extract<Rule, { kind: "watch" }>, v: number) => {
+    const margin = Math.abs(r.value) * TOLERANCE;
+    return r.bad === "above" ? v > r.value + margin : v < r.value - margin;
+  };
 
   function updateWatch(m: Metrics, persist: number) {
     for (const r of watchRules) {
@@ -87,6 +94,7 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
         maxF = f;
         extremes = {};
         bad = {};
+        flagged = {};
         corrections = 0;
       } else {
         return events;
@@ -102,7 +110,9 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
     }
 
     const active = updateWatch(m, PERSIST_REPS);
-    if (active && corrections < 1 && now - lastSpoken > COOLDOWN_MS) {
+    if (active) flagged[active.id] = true;
+    // Solo se corrige si el mismo fallo se repite en dos repeticiones seguidas
+    if (active && prevFlagged[active.id] && corrections < 1 && now - lastSpoken > COOLDOWN_MS) {
       events.push({ type: "say", text: phrase(active.phrase), kind: "correction" });
       corrections += 1;
       bad[active.id] = 0;
@@ -111,8 +121,9 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
 
     if (f < 0.12) {
       phase = "rest";
+      prevFlagged = flagged;
       const canSpeak = now - lastSpoken > 1500;
-      if (cfg && maxF < cfg.minFraction) {
+      if (cfg && maxF < cfg.minFraction * REACH_LENIENCY) {
         if (canSpeak) {
           events.push({ type: "say", text: phrase(cfg.tooShort), kind: "correction" });
           lastSpoken = now;
@@ -123,7 +134,8 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
         .filter((r) => {
           const v = extremes[r.id];
           if (v === undefined) return false;
-          return r.goal === "atMost" ? v > r.value : v < r.value;
+          const m2 = Math.abs(r.value) * 0.1;
+          return r.goal === "atMost" ? v > r.value + m2 : v < r.value - m2;
         })
         .sort((a, b) => a.priority - b.priority)[0];
       if (failed) {
@@ -141,7 +153,7 @@ export function createEngine(ex: Exercise, level: Level, target: Target, rand: (
       } else if (count === goalReps - 1) {
         events.push({ type: "say", text: pick(COMMON_PHRASES.last), kind: "motivation" });
         lastSpoken = now;
-      } else if (count % 3 === 0) {
+      } else if (count % 2 === 0) {
         events.push({ type: "say", text: pick(COMMON_PHRASES.motivation), kind: "motivation" });
         lastSpoken = now;
       }
