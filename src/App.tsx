@@ -26,6 +26,7 @@ export default function App() {
   // Presentación de Álex: solo la primera vez (y no si ya había completado el cuestionario)
   const [showIntro, setShowIntro] = useState(() => {
     try {
+      if (new URLSearchParams(window.location.search).has("intro")) return true;
       return !state.profile && !localStorage.getItem(INTRO_KEY);
     } catch {
       return false;
@@ -93,6 +94,7 @@ export default function App() {
           state={state}
           profile={profile}
           onEdit={() => setEditing(true)}
+          onIntro={() => setShowIntro(true)}
           onSettings={(s) => setState((x) => ({ ...x, settings: { ...x.settings, ...s } }))}
           onReset={() => {
             clearState();

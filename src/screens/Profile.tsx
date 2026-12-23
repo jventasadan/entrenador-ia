@@ -26,12 +26,14 @@ export default function Profile({
   onEdit,
   onSettings,
   onReset,
+  onIntro,
 }: {
   state: AppState;
   profile: P;
   onEdit: () => void;
   onSettings: (s: Partial<Settings>) => void;
   onReset: () => void;
+  onIntro: () => void;
 }) {
   const s = state.settings;
   const kcal = calorieTarget(profile).kcal;
@@ -89,6 +91,9 @@ export default function Profile({
       </section>
 
       <section className="sec">
+        <button className="link" onClick={onIntro}>
+          Ver la presentación de Álex
+        </button>
         <button className="link" onClick={() => { if (window.confirm("¿Borrar tu perfil, tu historial y tus ajustes de este móvil?")) onReset(); }}>
           Borrar mis datos
         </button>
