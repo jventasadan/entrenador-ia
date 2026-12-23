@@ -24,3 +24,6 @@ export const IconCheck = () => (
 export const IconSwap = () => (
   <svg {...base}><path d="M4 8h13l-3-3M20 16H7l3 3" /></svg>
 );
+export const IconChart = () => (
+  <svg {...base}><path d="M5 20V11M12 20V5M19 20v-7" /></svg>
+);

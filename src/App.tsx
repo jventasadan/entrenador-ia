@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { IconDumbbell, IconFork, IconHome, IconUser } from "./components/icons";
+import { IconChart, IconDumbbell, IconFork, IconHome, IconUser } from "./components/icons";
 import type { Session as PlanSession } from "./lib/plan";
 import { clearState, defaultState, loadState, saveState } from "./lib/storage";
 import type { AppState, Profile as P } from "./lib/types";
@@ -7,13 +7,14 @@ import Home from "./screens/Home";
 import Intro from "./screens/Intro";
 import Menu from "./screens/Menu";
 import Onboarding from "./screens/Onboarding";
+import Progress from "./screens/Progress";
 import Profile from "./screens/Profile";
 import Session from "./screens/Session";
 import Train from "./screens/Train";
 
 const INTRO_KEY = "entrenador-ia:intro-visto";
 
-type Tab = "home" | "train" | "menu" | "profile";
+type Tab = "home" | "train" | "menu" | "progress" | "profile";
 
 export default function App() {
   const [state, setState] = useState<AppState>(() => loadState());
@@ -81,6 +82,7 @@ export default function App() {
     { id: "home", label: "Inicio", icon: <IconHome /> },
     { id: "train", label: "Entrenar", icon: <IconDumbbell /> },
     { id: "menu", label: "Menú", icon: <IconFork /> },
+    { id: "progress", label: "Progreso", icon: <IconChart /> },
     { id: "profile", label: "Perfil", icon: <IconUser /> },
   ];
 
@@ -89,6 +91,7 @@ export default function App() {
       {tab === "home" && <Home state={state} profile={profile} onStart={setSession} onGoMenu={() => setTab("menu")} />}
       {tab === "train" && <Train profile={profile} onStart={setSession} />}
       {tab === "menu" && <Menu state={state} profile={profile} onChange={patch} />}
+      {tab === "progress" && <Progress state={state} profile={profile} />}
       {tab === "profile" && (
         <Profile
           state={state}
