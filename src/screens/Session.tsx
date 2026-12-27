@@ -135,13 +135,14 @@ export default function Session({
 
       {step.kind === "set" && (
         <>
-          <CoachBackdrop />
+          {showPip ? <div className="shade" /> : <CoachBackdrop />}
+          {showPip && <div className="coachpip"><CoachAvatar /></div>}
           <span className="aibadge" style={{ position: "absolute", top: "calc(66px + env(safe-area-inset-top))", left: 0 }}>{COACH_NAME}, entrenador creado con IA</span>
         </>
       )}
 
       {/* La cámara está siempre montada; solo cambia dónde se ve */}
-      <div className={`cam ${showPip ? "pip" : "hidden"} ${settings.frontCamera ? "mirror" : ""}`} style={showPip ? { aspectRatio: String(pose.aspect) } : undefined}>
+      <div className={`cam ${showPip ? "full" : "hidden"} ${settings.frontCamera ? "mirror" : ""}`}>
         <video ref={pose.videoRef} playsInline muted />
         <canvas ref={pose.canvasRef} />
       </div>
