@@ -204,3 +204,17 @@ ul, ol { margin: 0; padding: 0; }
 .li-btn small { display: block; color: var(--muted); font-size: 13.5px; font-weight: 500; margin-top: 2px; }
 .detail { list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px dashed var(--line); font-size: 14.5px; }
 .detail li { display: flex; justify-content: space-between; padding: 4px 0; }
+
+/* Cuentas */
+.auth { display: flex; flex-direction: column; gap: 18px; padding-top: calc(28px + env(safe-area-inset-top)); }
+.auth-head { text-align: center; }
+.auth-head h1 { margin: 12px 0 6px; }
+.auth-pic { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; margin: 0 auto; }
+.auth-pic .avatar, .auth-pic img { width: 100%; height: 100%; object-fit: cover; }
+.auth-form { display: flex; flex-direction: column; gap: 14px; }
+.auth .field { margin-bottom: 0; }
+.auth .field > span { display: block; font-weight: 700; margin-bottom: 8px; }
+.auth .field .hint { display: block; color: var(--muted); font-size: 14px; margin-top: 6px; }
+.auth-links { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.notice.err { background: #FDE3E7; border-left-color: var(--coral); }
+.acct { display: flex; flex-direction: column; gap: 6px; }

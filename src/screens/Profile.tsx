@@ -27,6 +27,7 @@ export default function Profile({
   onSettings,
   onReset,
   onIntro,
+  account,
 }: {
   state: AppState;
   profile: P;
@@ -34,6 +35,7 @@ export default function Profile({
   onSettings: (s: Partial<Settings>) => void;
   onReset: () => void;
   onIntro: () => void;
+  account: { email: string; onSignOut: () => void } | null;
 }) {
   const s = state.settings;
   const kcal = calorieTarget(profile).kcal;
@@ -89,6 +91,14 @@ export default function Profile({
           {COACH_NAME} es un entrenador creado con inteligencia artificial. La cámara se procesa en tu móvil y el vídeo no se envía a ningún sitio. Tu objetivo orientativo de {kcal.toLocaleString("es-ES")} kcal diarias es una estimación, no una pauta médica. Versión de pruebas.
         </p>
       </section>
+
+      {account && (
+        <section className="sec acct">
+          <h2>Tu cuenta</h2>
+          <p className="muted">Has entrado como <b style={{ color: "var(--ink)" }}>{account.email}</b>. Tus datos son solo tuyos y se guardan en tu cuenta.</p>
+          <button className="btn ghost" onClick={account.onSignOut}>Cerrar sesión</button>
+        </section>
+      )}
 
       <section className="sec">
         <button className="link" onClick={onIntro}>

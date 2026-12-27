@@ -1,6 +1,20 @@
 import type { AppState } from "./types";
 
-const KEY = "entrenador-ia:v1";
+const BASE_KEY = "entrenador-ia:v1";
+let KEY = BASE_KEY;
+
+/** Con cuenta, los datos locales se guardan por usuario (así dos personas en el mismo móvil no se mezclan). */
+export function setStorageUser(userId: string | null) {
+  KEY = userId ? `${BASE_KEY}:${userId}` : BASE_KEY;
+}
+
+export const hasLocalState = () => {
+  try {
+    return localStorage.getItem(KEY) !== null;
+  } catch {
+    return false;
+  }
+};
 
 export const defaultState = (): AppState => ({
   profile: null,
