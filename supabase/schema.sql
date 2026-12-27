@@ -38,7 +38,7 @@ create policy "cambiar mis datos" on public.app_data for update
   using (auth.uid() = user_id and exists (select 1 from public.profiles p where p.id = auth.uid() and p.approved))
   with check (auth.uid() = user_id);
 
--- 3) Al registrarse alguien: se crea su perfil (sin aprobar) y se te avisa por correo (vía n8n)
+-- 3) Al registrarse alguien: se crea su perfil (sin aprobar) y se te avisa por correo
 create extension if not exists pg_net with schema extensions;
 
 create or replace function public.handle_new_user()
@@ -50,11 +50,13 @@ as $$
 begin
   insert into public.profiles (id, email) values (new.id, new.email);
 
-  -- Aviso a tu webhook de n8n (cambia la URL por la tuya). Si falla, el registro NO se bloquea.
+  -- Aviso por correo a través de la función "nueva-alta" (ver supabase/LEEME.md).
+  -- Cambia TU-PROYECTO por el identificador de tu proyecto y TU-ANON-KEY por tu anon key.
+  -- Si falla, el registro NO se bloquea.
   begin
     perform net.http_post(
-      url := 'https://CAMBIA-ESTO.app.n8n.cloud/webhook/nueva-alta-entrenador',
-      headers := '{"Content-Type": "application/json"}'::jsonb,
+      url := 'https://TU-PROYECTO.supabase.co/functions/v1/nueva-alta',
+      headers := '{"Content-Type": "application/json", "Authorization": "Bearer TU-ANON-KEY"}'::jsonb,
       body := jsonb_build_object('email', new.email, 'user_id', new.id, 'created_at', now())
     );
   exception when others then
